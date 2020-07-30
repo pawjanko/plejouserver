@@ -1,16 +1,19 @@
-package com.ligazo.ligazoserver.transport;
+package com.ligazo.ligazoserver.transport.match;
+
+import com.ligazo.ligazoserver.transport.Location;
+import com.ligazo.ligazoserver.transport.Price;
+import com.ligazo.ligazoserver.transport.User;
+import lombok.Value;
 
 import java.time.OffsetDateTime;
 import java.util.Set;
 import java.util.UUID;
 
-import lombok.Value;
-
 @Value
 public class MatchDto {
     UUID id;
-    Host host;
-    Set<Participant> participants;
+    User host;
+    Set<User> participants;
     OffsetDateTime startDate;
     OffsetDateTime endDate;
     Location location;
