@@ -1,12 +1,11 @@
 package com.ligazo.ligazoserver.transport;
 
+import lombok.Value;
 
 import java.util.UUID;
 
-import lombok.Value;
-
 @Value
-public class Host {
+public class User {
     UUID id;
     String name;
 }

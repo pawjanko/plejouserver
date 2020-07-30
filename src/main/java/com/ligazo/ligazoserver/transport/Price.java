@@ -1,8 +1,8 @@
 package com.ligazo.ligazoserver.transport;
 
-import java.math.BigDecimal;
-
 import lombok.Value;
+
+import java.math.BigDecimal;
 
 @Value
 public class Price {
