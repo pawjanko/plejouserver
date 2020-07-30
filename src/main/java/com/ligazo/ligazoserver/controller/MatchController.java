@@ -1,9 +1,9 @@
 package com.ligazo.ligazoserver.controller;
 
 import com.ligazo.ligazoserver.transport.Location;
-import com.ligazo.ligazoserver.transport.match.MatchDto;
 import com.ligazo.ligazoserver.transport.Price;
 import com.ligazo.ligazoserver.transport.User;
+import com.ligazo.ligazoserver.transport.match.MatchDto;
 import com.ligazo.ligazoserver.transport.matchdetails.ActivityEntry;
 import com.ligazo.ligazoserver.transport.matchdetails.Discussion;
 import com.ligazo.ligazoserver.transport.matchdetails.MatchDetailsDto;

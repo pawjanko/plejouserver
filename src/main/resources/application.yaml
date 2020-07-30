@@ -1,0 +1,7 @@
+keycloak:
+  serverUrl: "http://localhost:8888/auth"
+  realm: "master"
+  username: "admin"
+  password: "admin"
+  clientId: "admin-cli"
+  ligazoMobileRealm: "ligazo"

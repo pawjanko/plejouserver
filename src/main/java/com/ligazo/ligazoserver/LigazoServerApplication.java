@@ -9,5 +9,4 @@ public class LigazoServerApplication {
     public static void main(String[] args) {
         SpringApplication.run(LigazoServerApplication.class, args);
     }
-
 }
