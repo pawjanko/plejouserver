@@ -5,3 +5,11 @@ keycloak:
   password: "admin"
   clientId: "admin-cli"
   ligazoMobileRealm: "ligazo"
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          public-key-location: classpath:ligazo.pub
+#          issuer-uri: http://localhost:8888/auth/realms/ligazo TODO maybe this way?
