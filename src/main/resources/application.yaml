@@ -13,3 +13,13 @@ spring:
         jwt:
           #          public-key-location: classpath:ligazo.pub
           issuer-uri: http://localhost:8888/auth/realms/ligazo
+  mail:
+    host: "smtp.mailtrap.io"
+    port: 587
+    username: "be5d0e506eb974"
+    password: "dd6644f6503fca"
+    protocol: smtp
+    properties:
+      mail.smtp:
+        auth: true
+        starttls.enable: true

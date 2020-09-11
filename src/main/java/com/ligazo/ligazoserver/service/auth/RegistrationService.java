@@ -3,6 +3,7 @@ package com.ligazo.ligazoserver.service.auth;
 import com.ligazo.ligazoserver.client.auth.KeycloakAdmin;
 import com.ligazo.ligazoserver.exception.auth.KeycloakException;
 import com.ligazo.ligazoserver.exception.auth.UserAlreadyExistsException;
+import com.ligazo.ligazoserver.service.MailService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.keycloak.representations.idm.CredentialRepresentation;
@@ -23,6 +24,7 @@ import static org.springframework.http.HttpStatus.CREATED;
 @Slf4j
 public class RegistrationService {
     private final KeycloakAdmin keycloakAdmin;
+    private final MailService mailService;
 
     @Value("${keycloak.ligazoMobileRealm}")
     private String ligazoMobileRealm;
@@ -60,12 +62,18 @@ public class RegistrationService {
     }
 
     private void handleKeycloakResponse(Response response, String email) throws UserAlreadyExistsException, KeycloakException {
-        if (CONFLICT.value() == response.getStatus()) {
+        if (CREATED.value() == getStatus(response)) {
+            mailService.sendMail(email, "Account created!", "test"); // TODO extarct to separate service later on
+        } else if (CONFLICT.value() == getStatus(response)) {
             log.warn("User {} already exists!", email);
             throw new UserAlreadyExistsException();
-        } else if (CREATED.value() != response.getStatus()) {
+        } else if (CREATED.value() != getStatus(response)) {
             log.error("User {} creation failed!", email);
             throw new KeycloakException();
         }
+    }
+
+    private int getStatus(Response response) {
+        return response.getStatus();
     }
 }
