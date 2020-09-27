@@ -36,7 +36,7 @@ public class MatchController {
                         new User(UUID.randomUUID(), "participant 6"))),
                 OffsetDateTime.now().plusDays(9),
                 OffsetDateTime.now().plusDays(10),
-                new Location("Breslau", "Jana Pawla", "2"),
+                new Location("Breslau", "Jana Pawla", "2", BigDecimal.valueOf(51.1078852), BigDecimal.valueOf(17.0385376)),
                 new Price(BigDecimal.TEN, "PLN"),
                 10,
                 "LOW");
@@ -48,7 +48,7 @@ public class MatchController {
                         new User(UUID.randomUUID(), "participant 3"))),
                 OffsetDateTime.now().plusHours(2),
                 OffsetDateTime.now().plusHours(4),
-                new Location("Breslau", "Wschodnia 32", "2"),
+                new Location("Breslau", "Wschodnia 32", "2", BigDecimal.valueOf(51.1078852), BigDecimal.valueOf(17.0385376)),
                 new Price(BigDecimal.valueOf(12), "PLN"),
                 10,
                 "MEDIUM");
@@ -61,7 +61,7 @@ public class MatchController {
                         new User(UUID.randomUUID(), "participant 4"))),
                 OffsetDateTime.now().plusDays(1),
                 OffsetDateTime.now().plusDays(2),
-                new Location("Szydlowiec", "Nieznana 1", "5b"),
+                new Location("Szydlowiec", "Nieznana", "5b", BigDecimal.valueOf(51.22823), BigDecimal.valueOf(20.86106)),
                 null,
                 15,
                 "HIGH");
@@ -81,7 +81,7 @@ public class MatchController {
                         new User(UUID.randomUUID(), "participant 6"))),
                 OffsetDateTime.now().plusDays(9),
                 OffsetDateTime.now().plusDays(10),
-                new Location("Breslau", "Jana Pawla", "2"),
+                new Location("Szydlowiec", "Nieznana 1", "5b", BigDecimal.valueOf(51.22823), BigDecimal.valueOf(20.86106)),
                 new Price(BigDecimal.TEN, "PLN"),
                 10,
                 "LOW",
