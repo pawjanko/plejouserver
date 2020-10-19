@@ -3,69 +3,92 @@ package com.ligazo.ligazoserver.controller;
 import com.ligazo.ligazoserver.transport.Location;
 import com.ligazo.ligazoserver.transport.Price;
 import com.ligazo.ligazoserver.transport.User;
+import com.ligazo.ligazoserver.transport.match.MatchCreateDto;
 import com.ligazo.ligazoserver.transport.match.MatchDto;
 import com.ligazo.ligazoserver.transport.matchdetails.ActivityEntry;
 import com.ligazo.ligazoserver.transport.matchdetails.Discussion;
 import com.ligazo.ligazoserver.transport.matchdetails.MatchDetailsDto;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.OffsetDateTime;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
-import java.util.UUID;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 @RestController
 @RequestMapping("/v1")
+@Slf4j
 public class MatchController {
+
+    private List<MatchDto> matches;
+
+    public MatchController() {
+        matches = Arrays.asList(
+                new MatchDto(UUID.randomUUID(),
+                        new User(UUID.randomUUID(), "participant 7"),
+                        new HashSet<>(Arrays.asList(
+                                new User(UUID.randomUUID(), "participant 1"),
+                                new User(UUID.randomUUID(), "participant 2"),
+                                new User(UUID.randomUUID(), "participant 3"),
+                                new User(UUID.randomUUID(), "participant 4"),
+                                new User(UUID.randomUUID(), "participant 5"),
+                                new User(UUID.randomUUID(), "participant 6"))),
+                        OffsetDateTime.now().plusDays(9),
+                        OffsetDateTime.now().plusDays(10),
+                        new Location("Breslau", "Jana Pawla", "2", BigDecimal.valueOf(51.1078852), BigDecimal.valueOf(17.0385376)),
+                        new Price(BigDecimal.TEN, "PLN", null),
+                        10,
+                        "LOW"),
+                new MatchDto(UUID.randomUUID(),
+                        new User(UUID.randomUUID(), "participant 8"),
+                        new HashSet<>(Arrays.asList(
+                                new User(UUID.randomUUID(), "participant 1"),
+                                new User(UUID.randomUUID(), "participant 2"),
+                                new User(UUID.randomUUID(), "participant 3"))),
+                        OffsetDateTime.now().plusHours(2),
+                        OffsetDateTime.now().plusHours(4),
+                        new Location("Breslau", "Wschodnia 32", "2", BigDecimal.valueOf(51.1078852), BigDecimal.valueOf(17.0385376)),
+                        new Price(BigDecimal.valueOf(12), "PLN", null),
+                        10,
+                        "MEDIUM"),
+                new MatchDto(UUID.randomUUID(),
+                        new User(UUID.randomUUID(), "participant 8"),
+                        new HashSet<>(Arrays.asList(
+                                new User(UUID.randomUUID(), "participant 1"),
+                                new User(UUID.randomUUID(), "participant 2"),
+                                new User(UUID.randomUUID(), "participant 3"),
+                                new User(UUID.randomUUID(), "participant 4"))),
+                        OffsetDateTime.now().plusDays(1),
+                        OffsetDateTime.now().plusDays(2),
+                        new Location("Szydlowiec", "Nieznana", "5b", BigDecimal.valueOf(51.22823), BigDecimal.valueOf(20.86106)),
+                        null,
+                        15,
+                        "HIGH"),
+                new MatchDto(UUID.randomUUID(),
+                        new User(UUID.randomUUID(), "participant 3"),
+                        new HashSet<>(Arrays.asList(
+                                new User(UUID.randomUUID(), "participant 1"),
+                                new User(UUID.randomUUID(), "participant 2"),
+                                new User(UUID.randomUUID(), "participant 3"),
+                                new User(UUID.randomUUID(), "participant 4"))),
+                        OffsetDateTime.now().plusDays(1),
+                        OffsetDateTime.now().plusDays(2),
+                        new Location("Szydlowiec", "Jakastam", "5b", BigDecimal.valueOf(51.22823), BigDecimal.valueOf(20.86106)),
+                        null,
+                        5,
+                        "LOW")
+        );
+    }
 
     @GetMapping("/matches")
     public List<MatchDto> getAllMatches() {
-        MatchDto match1 = new MatchDto(UUID.randomUUID(),
-                new User(UUID.randomUUID(), "participant 7"),
-                new HashSet<>(Arrays.asList(
-                        new User(UUID.randomUUID(), "participant 1"),
-                        new User(UUID.randomUUID(), "participant 2"),
-                        new User(UUID.randomUUID(), "participant 3"),
-                        new User(UUID.randomUUID(), "participant 4"),
-                        new User(UUID.randomUUID(), "participant 5"),
-                        new User(UUID.randomUUID(), "participant 6"))),
-                OffsetDateTime.now().plusDays(9),
-                OffsetDateTime.now().plusDays(10),
-                new Location("Breslau", "Jana Pawla", "2", BigDecimal.valueOf(51.1078852), BigDecimal.valueOf(17.0385376)),
-                new Price(BigDecimal.TEN, "PLN"),
-                10,
-                "LOW");
-        MatchDto match2 = new MatchDto(UUID.randomUUID(),
-                new User(UUID.randomUUID(), "participant 8"),
-                new HashSet<>(Arrays.asList(
-                        new User(UUID.randomUUID(), "participant 1"),
-                        new User(UUID.randomUUID(), "participant 2"),
-                        new User(UUID.randomUUID(), "participant 3"))),
-                OffsetDateTime.now().plusHours(2),
-                OffsetDateTime.now().plusHours(4),
-                new Location("Breslau", "Wschodnia 32", "2", BigDecimal.valueOf(51.1078852), BigDecimal.valueOf(17.0385376)),
-                new Price(BigDecimal.valueOf(12), "PLN"),
-                10,
-                "MEDIUM");
-        MatchDto match3 = new MatchDto(UUID.randomUUID(),
-                new User(UUID.randomUUID(), "participant 8"),
-                new HashSet<>(Arrays.asList(
-                        new User(UUID.randomUUID(), "participant 1"),
-                        new User(UUID.randomUUID(), "participant 2"),
-                        new User(UUID.randomUUID(), "participant 3"),
-                        new User(UUID.randomUUID(), "participant 4"))),
-                OffsetDateTime.now().plusDays(1),
-                OffsetDateTime.now().plusDays(2),
-                new Location("Szydlowiec", "Nieznana", "5b", BigDecimal.valueOf(51.22823), BigDecimal.valueOf(20.86106)),
-                null,
-                15,
-                "HIGH");
-        return Arrays.asList(match1, match2, match3);
+        return matches;
     }
 
     @GetMapping("/matches/{id}")
@@ -82,7 +105,7 @@ public class MatchController {
                 OffsetDateTime.now().plusDays(9),
                 OffsetDateTime.now().plusDays(10),
                 new Location("Szydlowiec", "Nieznana 1", "5b", BigDecimal.valueOf(51.22823), BigDecimal.valueOf(20.86106)),
-                new Price(BigDecimal.TEN, "PLN"),
+                new Price(BigDecimal.TEN, "PLN", null),
                 10,
                 "LOW",
                 "Panowie takiego meczu jeszcze nie graliście. Będzie wyczepiście",
@@ -93,5 +116,31 @@ public class MatchController {
                         new ActivityEntry(OffsetDateTime.now().minusHours(3).minusMinutes(30), "Gracz Siwy Swirus wychodzi z wydarzenia xD"),
                         new ActivityEntry(OffsetDateTime.now().minusHours(4), "Zmiana z FREE na 1 zł"),
                         new ActivityEntry(OffsetDateTime.now().minusHours(5), "Dolacza gracz Siwy Swirus")));
+    }
+
+    @PostMapping("/matches")
+    public MatchCreateDto addMatch(@RequestBody MatchCreateDto matchCreateDto) {
+        log.info("POST: match creation {}", matchCreateDto);
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        MatchDto match = new MatchDto(
+                matchCreateDto.getId(),
+                new User(UUID.fromString(matchCreateDto.getHostId()), "new participant"),
+                prepareParticipantsBasedOnTakenSpots(matchCreateDto),
+                OffsetDateTime.of(LocalDate.parse(matchCreateDto.getDate(), dateTimeFormatter), LocalTime.parse(matchCreateDto.getStartTime()), ZoneOffset.UTC),
+                OffsetDateTime.of(LocalDate.parse(matchCreateDto.getDate(), dateTimeFormatter), LocalTime.parse(matchCreateDto.getEndTime()), ZoneOffset.UTC),
+                new Location("", matchCreateDto.getLocationName(), "", matchCreateDto.getCoordinates().getLatitude(), matchCreateDto.getCoordinates().getLongitude()),
+                new Price(matchCreateDto.getPrice().getAmount(), matchCreateDto.getPrice().getCurrency(), matchCreateDto.getPrice().getIsFree()),
+                matchCreateDto.getMaxSpots(),
+                matchCreateDto.getLevel().toString());
+        List<MatchDto> extendedMatches = new ArrayList<>(matches);
+        extendedMatches.add(match);
+        this.matches = extendedMatches;
+        return matchCreateDto;
+    }
+
+    private Set<User> prepareParticipantsBasedOnTakenSpots(MatchCreateDto matchCreateDto) {
+        return IntStream.range(0, matchCreateDto.getMaxSpots() - matchCreateDto.getFreeSpots())
+                .mapToObj(operand -> new User(UUID.randomUUID(), "Participant " + (operand + 1)))
+                .collect(Collectors.toSet());
     }
 }
