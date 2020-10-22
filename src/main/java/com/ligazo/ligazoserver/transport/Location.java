@@ -6,9 +6,7 @@ import java.math.BigDecimal;
 
 @Value
 public class Location {
-    String city;
-    String street;
-    String streetNumber;
+    String name;
     BigDecimal latitude;
     BigDecimal longitude;
 }
