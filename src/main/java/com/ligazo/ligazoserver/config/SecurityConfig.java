@@ -14,7 +14,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Override
     public void configure(WebSecurity web) {
-        web.ignoring().antMatchers(POST, "/v*/users");
+        web.ignoring().antMatchers(POST, "/v*/users", "/v*/passwords/links");
     }
 
     @Override
