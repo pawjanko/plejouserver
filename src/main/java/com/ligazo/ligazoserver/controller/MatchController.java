@@ -1,8 +1,6 @@
 package com.ligazo.ligazoserver.controller;
 
-import com.ligazo.ligazoserver.transport.Location;
-import com.ligazo.ligazoserver.transport.Price;
-import com.ligazo.ligazoserver.transport.User;
+import com.ligazo.ligazoserver.transport.*;
 import com.ligazo.ligazoserver.transport.match.MatchCreateDto;
 import com.ligazo.ligazoserver.transport.match.MatchDto;
 import com.ligazo.ligazoserver.transport.matchdetails.ActivityEntry;
@@ -31,14 +29,14 @@ public class MatchController {
     public MatchController() {
         matches = Arrays.asList(
                 new MatchDto(UUID.randomUUID(),
-                        new User(UUID.randomUUID(), "participant 7"),
+                        new Host(UUID.randomUUID(), "participant 7"),
                         new HashSet<>(Arrays.asList(
-                                new User(UUID.randomUUID(), "participant 1"),
-                                new User(UUID.randomUUID(), "participant 2"),
-                                new User(UUID.randomUUID(), "participant 3"),
-                                new User(UUID.randomUUID(), "participant 4"),
-                                new User(UUID.randomUUID(), "participant 5"),
-                                new User(UUID.randomUUID(), "participant 6"))),
+                                new Participant(UUID.randomUUID(), "participant 1"),
+                                new Participant(UUID.randomUUID(), "participant 2"),
+                                new Participant(UUID.randomUUID(), "participant 3"),
+                                new Participant(UUID.randomUUID(), "participant 4"),
+                                new Participant(UUID.randomUUID(), "participant 5"),
+                                new Participant(UUID.randomUUID(), "participant 6"))),
                         OffsetDateTime.now().plusDays(9),
                         OffsetDateTime.now().plusDays(10),
                         new Location("Stadion kochanego Slunska", BigDecimal.valueOf(51.1078852),
@@ -47,11 +45,11 @@ public class MatchController {
                         10,
                         "LOW"),
                 new MatchDto(UUID.randomUUID(),
-                        new User(UUID.randomUUID(), "participant 8"),
+                        new Host(UUID.randomUUID(), "participant 8"),
                         new HashSet<>(Arrays.asList(
-                                new User(UUID.randomUUID(), "participant 1"),
-                                new User(UUID.randomUUID(), "participant 2"),
-                                new User(UUID.randomUUID(), "participant 3"))),
+                                new Participant(UUID.randomUUID(), "participant 1"),
+                                new Participant(UUID.randomUUID(), "participant 2"),
+                                new Participant(UUID.randomUUID(), "participant 3"))),
                         OffsetDateTime.now().plusHours(2),
                         OffsetDateTime.now().plusHours(4),
                         new Location("Stadinow Narodowy Warszawka", BigDecimal.valueOf(51.1078852),
@@ -60,12 +58,12 @@ public class MatchController {
                         10,
                         "MEDIUM"),
                 new MatchDto(UUID.randomUUID(),
-                        new User(UUID.randomUUID(), "participant 5"),
+                        new Host(UUID.randomUUID(), "participant 5"),
                         new HashSet<>(Arrays.asList(
-                                new User(UUID.randomUUID(), "participant 1"),
-                                new User(UUID.randomUUID(), "participant 2"),
-                                new User(UUID.randomUUID(), "participant 3"),
-                                new User(UUID.randomUUID(), "participant 4"))),
+                                new Participant(UUID.randomUUID(), "participant 1"),
+                                new Participant(UUID.randomUUID(), "participant 2"),
+                                new Participant(UUID.randomUUID(), "participant 3"),
+                                new Participant(UUID.randomUUID(), "participant 4"))),
                         OffsetDateTime.now().plusDays(1),
                         OffsetDateTime.now().plusDays(2),
                         new Location("Szydlowiec Komunistyczny Stadion PZPR", BigDecimal.valueOf(51.22823),
@@ -74,12 +72,12 @@ public class MatchController {
                         15,
                         "HIGH"),
                 new MatchDto(UUID.randomUUID(),
-                        new User(UUID.randomUUID(), "participant 3"),
+                        new Host(UUID.randomUUID(), "participant 3"),
                         new HashSet<>(Arrays.asList(
-                                new User(UUID.randomUUID(), "participant 1"),
-                                new User(UUID.randomUUID(), "participant 2"),
-                                new User(UUID.randomUUID(), "participant 3"),
-                                new User(UUID.randomUUID(), "participant 4"))),
+                                new Participant(UUID.randomUUID(), "participant 1"),
+                                new Participant(UUID.randomUUID(), "participant 2"),
+                                new Participant(UUID.randomUUID(), "participant 3"),
+                                new Participant(UUID.randomUUID(), "participant 4"))),
                         OffsetDateTime.now().plusDays(1),
                         OffsetDateTime.now().plusDays(2),
                         new Location("Antyczny Stadion Germanski w Szydlowcu", BigDecimal.valueOf(51.22823),
@@ -88,10 +86,10 @@ public class MatchController {
                         5,
                         "LOW"),
                 new MatchDto(UUID.randomUUID(),
-                        new User(UUID.randomUUID(), "participant 2"),
+                        new Host(UUID.randomUUID(), "participant 2"),
                         new HashSet<>(Arrays.asList(
-                                new User(UUID.randomUUID(), "participant 3"),
-                                new User(UUID.randomUUID(), "participant 5"))),
+                                new Participant(UUID.randomUUID(), "participant 3"),
+                                new Participant(UUID.randomUUID(), "participant 5"))),
                         OffsetDateTime.now().minusDays(1),
                         OffsetDateTime.now().minusDays(1),
                         new Location("Hasta la vista", BigDecimal.valueOf(51.1078852), BigDecimal.valueOf(17.0385376)),
@@ -109,14 +107,14 @@ public class MatchController {
     @GetMapping("/matches/{id}")
     public MatchDetailsDto getMatchDetails(@PathVariable String id) {
         return new MatchDetailsDto(UUID.randomUUID(),
-                new User(UUID.randomUUID(), "participant 7"),
+                new Host(UUID.randomUUID(), "participant 7"),
                 new HashSet<>(Arrays.asList(
-                        new User(UUID.randomUUID(), "participant 1"),
-                        new User(UUID.fromString("573e1fb3-c1bc-4567-8fcd-d10f8e3699b7"), "participant 2"),
-                        new User(UUID.fromString("0a0a47a8-0b8e-4f5b-ba74-e4b83bfed38a"), "participant 3"),
-                        new User(UUID.randomUUID(), "participant 4"),
-                        new User(UUID.randomUUID(), "participant 5"),
-                        new User(UUID.randomUUID(), "participant 6"))),
+                        new Participant(UUID.randomUUID(), "participant 1"),
+                        new Participant(UUID.fromString("573e1fb3-c1bc-4567-8fcd-d10f8e3699b7"), "participant 2"),
+                        new Participant(UUID.fromString("0a0a47a8-0b8e-4f5b-ba74-e4b83bfed38a"), "participant 3"),
+                        new Participant(UUID.randomUUID(), "participant 4"),
+                        new Participant(UUID.randomUUID(), "participant 5"),
+                        new Participant(UUID.randomUUID(), "participant 6"))),
                 OffsetDateTime.now().plusDays(9),
                 OffsetDateTime.now().plusDays(10),
                 new Location("Stadion kochanego Slunska", BigDecimal.valueOf(51.22823), BigDecimal.valueOf(20.86106)),
@@ -125,10 +123,10 @@ public class MatchController {
                 "LOW",
                 "Panowie takiego meczu jeszcze nie graliście. Będzie wyczepiście",
                 List.of(
-                        new Discussion(new User(UUID.fromString("573e1fb3-c1bc-4567-8fcd-d10f8e3699b7"), "participant" +
+                        new Discussion(new Participant(UUID.fromString("573e1fb3-c1bc-4567-8fcd-d10f8e3699b7"), "participant" +
                                 " 2"), OffsetDateTime.now().minusHours(1), "O kurde spelniaja sie moje marzenia, juz " +
                                 "sie nie moge doczekac"),
-                        new Discussion(new User(UUID.fromString("0a0a47a8-0b8e-4f5b-ba74-e4b83bfed38a"), "participant" +
+                        new Discussion(new Participant(UUID.fromString("0a0a47a8-0b8e-4f5b-ba74-e4b83bfed38a"), "participant" +
                                 " 2"), OffsetDateTime.now().minusHours(4), "Ponoc bedzie lysy i siwy, osiedlowi " +
                                 "wymiatacze")),
                 List.of(
@@ -144,7 +142,7 @@ public class MatchController {
         DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         MatchDto match = new MatchDto(
                 matchCreateDto.getId(),
-                new User(UUID.fromString(matchCreateDto.getHostId()), "new participant"),
+                new Host(UUID.fromString(matchCreateDto.getHostId()), "new participant"),
                 prepareParticipantsBasedOnTakenSpots(matchCreateDto),
                 OffsetDateTime.of(LocalDate.parse(matchCreateDto.getDate(), dateTimeFormatter),
                         LocalTime.parse(matchCreateDto.getStartTime()), ZoneOffset.UTC),
@@ -169,9 +167,9 @@ public class MatchController {
                 .collect(Collectors.toList());
     }
 
-    private Set<User> prepareParticipantsBasedOnTakenSpots(MatchCreateDto matchCreateDto) {
+    private Set<Participant> prepareParticipantsBasedOnTakenSpots(MatchCreateDto matchCreateDto) {
         return IntStream.range(0, matchCreateDto.getMaxSpots() - matchCreateDto.getFreeSpots())
-                .mapToObj(operand -> new User(UUID.randomUUID(), "Participant " + (operand + 1)))
+                .mapToObj(operand -> new Participant(UUID.randomUUID(), "Participant " + (operand + 1)))
                 .collect(Collectors.toSet());
     }
 }
