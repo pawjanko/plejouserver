@@ -19,7 +19,7 @@ public class UserDetailsDto {
     @Data
     @AllArgsConstructor
     public static class RateQuantity {
-        RateValue rateValue;
+        RateValue value;
         Long quantity;
     }
 }
