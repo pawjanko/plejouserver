@@ -89,9 +89,13 @@ public class UserController {
         );
     }
 
-    private Map<RateValue, Long> prepareRateValueToQuantity(List<Rate> rates) {
+    private List<UserDetailsDto.RateQuantity> prepareRateValueToQuantity(List<Rate> rates) {
         return rates.stream()
-                .collect(Collectors.groupingBy(Rate::getValue, Collectors.counting()));
+                .collect(Collectors.groupingBy(Rate::getValue, Collectors.counting()))
+                .entrySet().stream()
+                .map(rateValueLongEntry -> new UserDetailsDto.RateQuantity(rateValueLongEntry.getKey(), rateValueLongEntry.getValue()))
+                .collect(Collectors.toList());
+
     }
 
     private String modifyEmailIfChanged(String currentEmail, String changedEmail) {

@@ -4,7 +4,7 @@ import com.ligazo.ligazoserver.transport.RateValue;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
-import java.util.Map;
+import java.util.List;
 import java.util.UUID;
 
 @Data
@@ -14,5 +14,12 @@ public class UserDetailsDto {
     String name;
     String email;
     String description;
-    Map<RateValue, Long> valueToQuantity;
+    List<RateQuantity> rates;
+
+    @Data
+    @AllArgsConstructor
+    public static class RateQuantity {
+        RateValue rateValue;
+        Long quantity;
+    }
 }
