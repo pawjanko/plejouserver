@@ -25,6 +25,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-mail'
     compile group: 'org.springframework.security', name: 'spring-security-oauth2-jose', version: '5.3.4.RELEASE' // TODO implementation does not work
     implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server:2.3.2.RELEASE'
+    implementation 'io.seruco.encoding:base62:0.1.3'
     implementation "org.springdoc:springdoc-openapi-ui:1.4.3"
     implementation 'org.keycloak:keycloak-admin-client:10.0.2'
     compileOnly 'org.projectlombok:lombok'

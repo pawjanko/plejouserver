@@ -7,6 +7,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 
 import static org.springframework.http.HttpMethod.POST;
+import static org.springframework.http.HttpMethod.PUT;
 
 @Configuration
 @EnableWebSecurity
@@ -14,7 +15,9 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Override
     public void configure(WebSecurity web) {
-        web.ignoring().antMatchers(POST, "/v*/users", "/v*/passwords/links");
+        web.ignoring()
+                .antMatchers(POST, "/v*/users", "/v*/passwords/links")
+                .antMatchers(PUT, "/v*/passwords");
     }
 
     @Override
