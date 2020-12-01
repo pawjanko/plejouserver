@@ -26,6 +26,10 @@ public class PasswordChangeService {
     @Value("${expo.linkingPrefix}")
     private String linkingPrefix;
 
+    public void changePassword(String email, String password) {
+        keycloakClient.changeUserPassword(email, password);
+    }
+
     public void sendLink(String email) {
         String token = generateToken();
         PasswordChange createdPasswordChange = passwordChangeRepository.save(

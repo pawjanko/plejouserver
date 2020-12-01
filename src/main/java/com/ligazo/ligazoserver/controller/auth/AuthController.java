@@ -7,6 +7,7 @@ import com.ligazo.ligazoserver.exception.auth.WrongChangePasswordTokenProvided;
 import com.ligazo.ligazoserver.service.auth.PasswordChangeService;
 import com.ligazo.ligazoserver.service.auth.RegistrationService;
 import com.ligazo.ligazoserver.transport.auth.ChangePasswordDto;
+import com.ligazo.ligazoserver.transport.auth.ChangePasswordViaLinkDto;
 import com.ligazo.ligazoserver.transport.auth.CreateUserDto;
 import com.ligazo.ligazoserver.transport.auth.PasswordChangeLinkRequestDto;
 import lombok.RequiredArgsConstructor;
@@ -39,9 +40,15 @@ public class AuthController {
         passwordChangeService.sendLink(dto.getEmail());
     }
 
+    @PostMapping("/passwords")
+    @ResponseStatus(CREATED)
+    public void changePasswordViaLink(@RequestBody @Valid ChangePasswordViaLinkDto dto) throws WrongChangePasswordTokenProvided, PasswordChangeNotFoundException {
+        passwordChangeService.changePassword(dto.getId(), dto.getPassword(), dto.getToken());
+    }
+
     @PutMapping("/passwords")
     @ResponseStatus(OK)
-    public void changePassword(@RequestBody @Valid ChangePasswordDto dto) throws WrongChangePasswordTokenProvided, PasswordChangeNotFoundException {
-        passwordChangeService.changePassword(dto.getId(), dto.getPassword(), dto.getToken());
+    public void changePassword(@RequestBody @Valid ChangePasswordDto dto) {
+        passwordChangeService.changePassword(dto.getEmail(), dto.getPassword());
     }
 }
